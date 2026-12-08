@@ -10,5 +10,5 @@
 ## Provisionamento Offline (Chroot ARM64)
 - Ambiente gráfico enxuto (`--no-install-recommends`): `xorg`, `xfce4`, `lightdm`, `lightdm-gtk-greeter`.
 - Rede, navegador e utilitários: `firefox-esr`, `network-manager`, `network-manager-gnome`, `bluez`, `blueman`, `ir-keytable`, `xdotool`, `evtest`, `input-utils`, `device-tree-compiler`.
-- Localização: `pt_BR.UTF-8` e autologin configurado para o usuário `take` em `/etc/lightdm/lightdm.conf.d/50-autologin.conf`.
+- Localização: `pt_BR.UTF-8` e autologin configurado para o usuário `user` em `/etc/lightdm/lightdm.conf.d/50-autologin.conf`.
 - Armazenamento: Cartão microSD `armbi_root` (UUID `cea63b68-fba8-446f-99f2-ae2d210376ec`, 3,5 GB total, ~895 MB livres).

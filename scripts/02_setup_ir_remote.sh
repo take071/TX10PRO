@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-USER_NAME="${1:-take}"
+USER_NAME="${1:-user}"
 PART=$(lsblk -rn -o PATH,LABEL | awk "\$2=="armbi_root" {print \$1; exit}")
 [ -b "$PART" ] || { echo "Particao armbi_root nao encontrada."; exit 1; }
 sudo mkdir -p /mnt/tx10 && sudo mount "$PART" /mnt/tx10

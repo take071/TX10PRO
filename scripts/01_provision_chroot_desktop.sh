@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 DEV="${1:-/dev/sda1}"
-USER_NAME="${2:-take}"
+USER_NAME="${2:-user}"
 MNT="/mnt/tx10"
 [ -b "$DEV" ] || { echo "Dispositivo $DEV nao encontrado."; exit 1; }
 sudo mkdir -p "$MNT" && sudo mount "$DEV" "$MNT"
