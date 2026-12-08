@@ -1,0 +1,14 @@
+# Configuracao automatica do primeiro login do Armbian (para quem NAO tem teclado).
+# Copie para /root/.not_logged_in_yet no cartao e troque os valores abaixo.
+# NUNCA versione este arquivo com senhas reais (o .gitignore ja bloqueia o nome real).
+PRESET_NET_CHANGE_DEFAULTS="1"
+PRESET_NET_ETHERNET_ENABLED="1"
+PRESET_NET_WIFI_ENABLED="0"
+SET_LANG_BASED_ON_LOCATION="n"
+PRESET_LOCALE="pt_BR.UTF-8"
+PRESET_TIMEZONE="America/Bahia"
+PRESET_ROOT_PASSWORD="TROQUE_ESTA_SENHA"
+PRESET_USER_NAME="usuario"
+PRESET_USER_PASSWORD="TROQUE_ESTA_SENHA"
+PRESET_DEFAULT_REALNAME="TV Box"
+PRESET_USER_SHELL="bash"

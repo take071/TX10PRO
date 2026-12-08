@@ -48,3 +48,15 @@ TX10PRO/
     ├── 01-hardware-e-boot.md              # Especificações reais do Allwinner H313, DTB ativo e stack XFCE4
     ├── 02-controle-ir-necx.md             # Engenharia reversa do receptor sunxi-ir e scancodes capturados
     └── 03-wifi-ssv6x5x-e-pendencias.md    # Diagnóstico do chip Wi-Fi SDIO (5356:6031) e pendências abertas
+
+## Documentação adicional
+
+- Índice completo: [docs/00-indice.md](docs/00-indice.md)
+- Diagnóstico da memória interna (eMMC): [docs/04-diagnostico-emmc.md](docs/04-diagnostico-emmc.md)
+- Histórico de tentativas: [docs/05-historico-tentativas.md](docs/05-historico-tentativas.md)
+- Recriar o cartão SD: [docs/06-recriar-cartao-sd.md](docs/06-recriar-cartao-sd.md)
+- Driver Wi-Fi `ssv6x5x`: [docs/07-wifi-driver-build.md](docs/07-wifi-driver-build.md)
+- Pendências: [docs/PENDENCIAS.md](docs/PENDENCIAS.md)
+- Registro de mudanças: [CHANGELOG.md](CHANGELOG.md)
+
+> Nota: a memória interna (eMMC) desta unidade ignora escritas; o sistema roda inteiro pelo cartão SD.

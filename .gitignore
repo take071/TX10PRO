@@ -1,0 +1,16 @@
+# Imagens, backups e binarios grandes ficam fora do git
+*.img
+*.img.xz
+*.img.gz
+*.tar.gz
+backup/
+out/
+# Segredos: nunca versionar senhas, chaves ou presets com senha
+*.key
+*.pem
+secrets*
+.not_logged_in_yet
+wifi_*.conf
+# Temporarios
+*.log
+*~

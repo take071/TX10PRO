@@ -1,0 +1,12 @@
+diff --git a/hwif/sdio/sdio.c b/hwif/sdio/sdio.c
+index 3fcee37..2a5ff11 100644
+--- a/hwif/sdio/sdio.c
++++ b/hwif/sdio/sdio.c
+@@ -89,6 +89,7 @@ static void ssv6xxx_do_sdio_reset_reinit(struct ssv6xxx_platform_data *pwlan_dat
+ static const struct sdio_device_id ssv6xxx_sdio_devices[] =
+ {
+     { SDIO_DEVICE(SSV_VENDOR_ID, SSV_CABRIO_DEVID) },
++    { SDIO_DEVICE(0x5356, 0x6031) },
+     {}
+ };
+ MODULE_DEVICE_TABLE(sdio, ssv6xxx_sdio_devices);
