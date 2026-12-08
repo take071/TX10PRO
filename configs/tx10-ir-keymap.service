@@ -1,0 +1,10 @@
+[Unit]
+Description=Carrega mapa IR da TX10 Pro
+After=systemd-udev-settle.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/ir-keytable -s rc0 -c -p necx -w /etc/rc_keymaps/tx10pro.toml
+
+[Install]
+WantedBy=multi-user.target

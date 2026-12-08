@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="rc", RUN+="/usr/bin/ir-keytable -s $name -c -p necx -w /etc/rc_keymaps/tx10pro.toml"
