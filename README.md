@@ -64,3 +64,19 @@ No terminal da TV Box, descubra os códigos hexadecimais do seu controle:
 Aperte os botões direcionais, **OK** e **Voltar**, atualize os códigos hexadecimais em `scripts/02_setup_ir_remote.sh` se necessário e execute:
 
     ./scripts/02_setup_ir_remote.sh
+
+---
+
+## Visão Geral da Arquitetura & Evolução do Projeto
+
+O objetivo deste projeto é transformar a TV Box **TX10 Pro** (placa **Allwinner H313**, identificada pelo kernel como `X96Q TV-Box LPDDR3`, usando o DTB `sun50i-h313-x96q-lpddr3.dtb` e kernel `6.12.64-current-sunxi64`) em uma estação desktop Linux funcional rodando **Armbian (Debian 12 Bookworm) + XFCE4**, superando limitações de hardware embarcado (periféricos proprietários, Wi-Fi SDIO e receptor infravermelho).
+
+### Estrutura do Repositório
+
+- `README.md` — Visão geral, provisionamento chroot ARM64 e guia principal
+- `configs/` — Arquivos de configuração validados (`tx10pro.toml`, `99-ir-protocols.rules`, `tx10-ir-keymap.service`)
+- `scripts/` — Scripts reutilizáveis de automação (`inspect_h313_dtb.sh`, `install_ir_keymap.sh`)
+- `docs/` — Documentação modular por frente técnica:
+  - [docs/01-hardware-e-boot.md](docs/01-hardware-e-boot.md) — Especificações reais do H313, DTB ativo e ambiente gráfico XFCE4
+  - [docs/02-controle-ir-necx.md](docs/02-controle-ir-necx.md) — Engenharia reversa do receptor `sunxi-ir` e scancodes capturados (`necx`, `0x9f7xx`)
+  - [docs/03-wifi-ssv6x5x-e-pendencias.md](docs/03-wifi-ssv6x5x-e-pendencias.md) — Status do módulo Wi-Fi (`5356:6031`) e próximos passos
