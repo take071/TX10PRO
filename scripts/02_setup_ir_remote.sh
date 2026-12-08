@@ -1,31 +1,16 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
-# Mapeia os scancodes infravermelhos (rc-core / ir-keytable) do controle da TV Box.
-# Rode 'sudo ir-keytable -t' na TV Box antes para confirmar os códigos hexadecimais.
-
-KEYMAP_FILE="/etc/rc_keymaps/tvbox_ir.toml"
-
-sudo tee "$KEYMAP_FILE" > /dev/null << 'KEYMAP'
-[[protocols]]
-name = "tvbox_ir"
-protocol = "nec"
-[protocols.scancodes]
-0x001a = "KEY_UP"
-0x0048 = "KEY_DOWN"
-0x0047 = "KEY_LEFT"
-0x0007 = "KEY_RIGHT"
-0x0006 = "KEY_ENTER"
-0x000a = "KEY_ESC"
-0x0018 = "KEY_HOMEPAGE"
-0x0014 = "KEY_VOLUMEUP"
-0x0010 = "KEY_VOLUMEDOWN"
-KEYMAP
-
-sudo ir-keytable -c -w "$KEYMAP_FILE"
-
-if ! grep -q "tvbox_ir.toml" /etc/rc.local 2>/dev/null; then
-  sudo sed -i '/^exit 0/i /usr/bin/ir-keytable -c -w /etc/rc_keymaps/tvbox_ir.toml' /etc/rc.local
-fi
-
-echo "Mapa IR carregado e persistido em /etc/rc.local."
+#!/bin/bash
+set -e
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+USER_NAME="${1:-take}"
+PART=$(lsblk -rn -o PATH,LABEL | awk "\$2=="armbi_root" {print \$1; exit}")
+[ -b "$PART" ] || { echo "Particao armbi_root nao encontrada."; exit 1; }
+sudo mkdir -p /mnt/tx10 && sudo mount "$PART" /mnt/tx10
+trap "sync; sudo umount /mnt/tx10 2>/dev/null; sudo rmdir /mnt/tx10 2>/dev/null" EXIT
+R=/mnt/tx10
+sudo cp "$REPO_DIR/scripts/tx10-mouse.sh" "$R/usr/local/bin/tx10-mouse.sh" && sudo chmod +x "$R/usr/local/bin/tx10-mouse.sh"
+USER_HOME="$R/home/$USER_NAME"
+sudo mkdir -p "$USER_HOME/.config/autostart"
+sudo cp "$REPO_DIR/configs/xbindkeysrc" "$USER_HOME/.xbindkeysrc"
+sudo cp "$REPO_DIR/configs/xbindkeys.desktop" "$USER_HOME/.config/autostart/xbindkeys.desktop"
+sudo chroot "$R" chown -R "$USER_NAME:$USER_NAME" "/home/$USER_NAME/.xbindkeysrc" "/home/$USER_NAME/.config"
+echo "Controle IR + Mouse (xbindkeys) configurado para $USER_NAME!"

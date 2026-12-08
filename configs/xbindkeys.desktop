@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=TX10 Pro IR Mouse
+Exec=xbindkeys -f /home/take/.xbindkeysrc
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
